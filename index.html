@@ -24,6 +24,28 @@
     <div class="ambient__orb ambient__orb--3"></div>
   </div>
 
+  <!-- Landing: full-screen ASCII scene; the rest of the site starts one scroll below -->
+  <section class="landing" id="home" data-ascii-hero data-scene="golden-gate" data-zoom="0.88" data-portrait-zoom="1.45" aria-label="Interactive ASCII scene">
+    <div class="landing__stage ascii3d" data-ascii-stage tabindex="0" role="img" aria-label="ASCII-art 3D scene. Drag or use arrow keys to rotate."></div>
+    <header class="landing__top">
+      <a class="landing__name" href="#about">Akhil Reddy<span>Stanford · CS + Math</span></a>
+      <nav class="landing__nav" aria-label="Jump to section">
+        <a href="#about">about</a>
+        <a href="#experience">work</a>
+        <a href="#projects">projects</a>
+        <a href="#writing">writing</a>
+        <a href="#photos">photos</a>
+      </nav>
+    </header>
+    <div class="landing__bottom">
+      <div class="landing__scenes">
+        <div class="hero__tabs" data-ascii-tabs role="tablist" aria-label="Scene"></div>
+        <p class="hero__caption" data-ascii-caption></p>
+      </div>
+      <a class="landing__scroll" href="#about" aria-label="Scroll to the rest of the site"><span>scroll</span><i aria-hidden="true">↓</i></a>
+    </div>
+  </section>
+
   <header class="mobile-header">
     <a href="#" class="sidebar__brand sidebar__brand--stacked">
       <div class="avatar avatar--square">
@@ -111,8 +133,8 @@
     <main class="main">
       <div class="main__inner main__inner--split">
 
-      <!-- Home -->
-      <section class="intro" id="home">
+      <!-- About -->
+      <section class="intro" id="about">
         <figure class="intro__moment">
           <img src="images/lake-lag-sunset.jpg" alt="Sunset over Lake Lagunita at Stanford" width="960" height="540" loading="eager" />
           <figcaption>Lake Lagunita sunset · Apr 17, 2026.</figcaption>
@@ -362,6 +384,7 @@
     crossorigin=""
   ></script>
   <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/ascii-hero.js"></script>
   <script type="module">
     import { bind, setEnabled } from './assets/vendor/cuelume/index.js';
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

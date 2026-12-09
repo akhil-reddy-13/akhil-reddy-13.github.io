@@ -1536,3 +1536,216 @@ body.photo-lightbox-open .mobile-nav {
 
   .intro__socials .social-btn svg { width: 17px; height: 17px; }
 }
+
+/* ── Landing: full-screen ASCII scene ─────────────────────── */
+.landing {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  height: 100svh;
+  min-height: 460px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* soft fade into the page below so the scroll feels continuous */
+.landing::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 22%;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.landing .landing__stage {
+  position: absolute; /* beats the generic .ascii3d { position: relative } below */
+  inset: 0;
+  -webkit-mask-image: radial-gradient(ellipse 82% 78% at 50% 50%, #000 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 82% 78% at 50% 50%, #000 60%, transparent 100%);
+}
+
+.landing__stage:focus-visible {
+  -webkit-mask-image: none;
+  mask-image: none;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.landing__top,
+.landing__bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding-left: clamp(1.25rem, 4vw, 3rem);
+  padding-right: clamp(1.25rem, 4vw, 3rem);
+  pointer-events: none;
+}
+
+.landing__top > *,
+.landing__bottom > * { pointer-events: auto; }
+
+.landing__top {
+  top: 0;
+  padding-top: clamp(1.1rem, 3vh, 2rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.landing__name {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.landing__name span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--text-dim);
+  margin-top: 0.2rem;
+}
+
+.landing__nav {
+  display: flex;
+  gap: 0.25rem;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+}
+
+.landing__nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  transition: color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.landing__nav a:hover,
+.landing__nav a:focus-visible { color: var(--text); background: rgba(255, 255, 255, 0.06); outline: none; }
+
+.landing__bottom {
+  bottom: 0;
+  padding-bottom: clamp(1rem, 3vh, 1.75rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.75rem 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+.landing__scenes { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+
+.landing__scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.landing__scroll:hover,
+.landing__scroll:focus-visible { color: var(--text); border-color: rgba(255, 255, 255, 0.22); outline: none; }
+.landing__scroll i { font-style: normal; display: inline-block; animation: landing-nudge 2.2s var(--ease) infinite; }
+
+@keyframes landing-nudge {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(3px); }
+}
+
+/* ── ASCII stage + scene tabs ──────────────────────────────── */
+.ascii3d {
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.ascii3d.is-dragging { cursor: grabbing; }
+
+.ascii3d canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.ascii3d__glow {
+  filter: blur(var(--ascii-blur, 8px));
+  mix-blend-mode: screen;
+  opacity: 0.9;
+}
+
+.hero__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.35rem;
+  margin-left: -0.4rem;
+}
+
+.ascii-tab {
+  font: inherit;
+  color: var(--text-dim);
+  background: none;
+  border: 0;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.ascii-tab::before { content: "\00a0\00a0"; }
+.ascii-tab::after { content: "\00a0\00a0"; }
+.ascii-tab:hover { color: var(--text-muted); background: rgba(255, 255, 255, 0.04); }
+.ascii-tab.is-active { color: var(--text); }
+.ascii-tab.is-active::before { content: "[\00a0"; color: var(--warm); }
+.ascii-tab.is-active::after { content: "\00a0]"; color: var(--warm); }
+.ascii-tab:focus-visible { outline: 1px solid var(--border); outline-offset: 1px; }
+
+.hero__caption { color: var(--text-dim); margin: 0; }
+.hero__caption::after { content: "  ·  drag to rotate"; color: #4a4a4a; }
+
+@media (hover: none) {
+  .hero__caption::after { content: "  ·  swipe sideways to rotate"; }
+}
+
+/* the bottom tab bar is fixed on phones, so keep the landing UI above it */
+@media (max-width: 860px) {
+  .landing { height: calc(100svh - 3.25rem - env(safe-area-inset-bottom, 0px)); min-height: 420px; }
+  .landing__nav { display: none; }
+  .landing__bottom { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .landing__scenes { align-items: center; }
+  .hero__tabs { justify-content: center; margin-left: 0; }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .landing { min-height: 100svh; height: 100svh; }
+  .landing__bottom { grid-template-columns: minmax(0, 1fr) auto; justify-items: stretch; text-align: left; }
+  .landing__scenes { align-items: flex-start; }
+  .hero__caption { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing__scroll i { animation: none; }
+}
