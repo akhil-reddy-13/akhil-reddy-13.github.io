@@ -2,8 +2,9 @@
   "name": "akhil-reddy-13.github.io",
   "private": true,
   "type": "module",
-  "description": "Personal site \u2014 static GitHub Pages",
+  "description": "Personal site — static GitHub Pages",
   "scripts": {
+    "dev": "python3 -m http.server 8000 --bind 127.0.0.1",
     "photos:add": "node tools/photo-sync/add.mjs",
     "photos:optimize": "node tools/photo-sync/sync.mjs --optimize",
     "photos:validate": "node tools/photo-sync/sync.mjs --validate",

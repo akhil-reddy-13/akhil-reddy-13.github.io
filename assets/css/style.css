@@ -572,6 +572,27 @@ body {
   color: var(--accent);
 }
 
+/* Collapsed "More projects" */
+.project-more { margin-top: 1.75rem; }
+
+.project-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.2s var(--ease);
+}
+
+.project-more summary::-webkit-details-marker { display: none; }
+.project-more summary::after { content: "+"; font-family: var(--mono); color: var(--text-dim); }
+.project-more[open] summary::after { content: "\2212"; }
+.project-more summary:hover { color: var(--text); }
+.project-more[open] summary { margin-bottom: 1.5rem; }
+
 /* Writing */
 .writing-list {
   display: flex;

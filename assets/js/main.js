@@ -1,5 +1,19 @@
 /* Navigation — scroll spy (iOS-safe via viewport + intersection) */
-const NAV_SECTION_IDS = ['home', 'experience', 'projects', 'education', 'writing', 'photos'];
+/* "Home" is the spot right under the ASCII landing (name, photo, intro), not the
+   very top of the page, so Home links scroll there instead of to the landing. */
+function homeScrollY() {
+  const landing = document.querySelector('.landing');
+  return landing ? landing.offsetTop + landing.offsetHeight : 0;
+}
+
+document.querySelectorAll('a[href="#home"], .mobile-header .sidebar__brand, .landing__name').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: homeScrollY(), behavior: 'smooth' });
+  });
+});
+
+const NAV_SECTION_IDS = ['home', 'experience', 'projects', 'writing', 'photos'];
 const navLinks = document.querySelectorAll('[data-nav]');
 
 function getNavSections() {
@@ -25,7 +39,7 @@ function pickActiveSection() {
     return;
   }
 
-  if (scrollY <= (isMobile ? 96 : 32)) {
+  if (scrollY <= homeScrollY() + (isMobile ? 96 : 32)) {
     setActiveNav('home');
     return;
   }
