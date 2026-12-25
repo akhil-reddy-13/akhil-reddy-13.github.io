@@ -6,6 +6,9 @@
   <meta name="description" content="Akhil Reddy—CS & Math at Stanford. Builder, consultant, and occasional poet." />
   <meta name="theme-color" content="#0a0a0a" />
   <title>Akhil Reddy</title>
+  <script>
+    try { if (!location.hash && !sessionStorage.getItem('intro-seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-on'); } catch (e) {}
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="favicon.svg" />
   <link rel="stylesheet" href="assets/css/style.css" />
@@ -24,27 +27,9 @@
     <div class="ambient__orb ambient__orb--3"></div>
   </div>
 
-  <!-- Landing: full-screen ASCII scene; the rest of the site starts one scroll below -->
-  <section class="landing" id="home" data-ascii-hero data-scene="golden-gate" data-zoom="0.88" data-portrait-zoom="1.45" aria-label="Interactive ASCII scene">
-    <div class="landing__stage ascii3d" data-ascii-stage tabindex="0" role="img" aria-label="ASCII-art 3D scene. Drag or use arrow keys to rotate."></div>
-    <header class="landing__top">
-      <a class="landing__name" href="#about">Akhil Reddy<span>Stanford · CS + Math</span></a>
-      <nav class="landing__nav" aria-label="Jump to section">
-        <a href="#about">about</a>
-        <a href="#experience">work</a>
-        <a href="#projects">projects</a>
-        <a href="#writing">writing</a>
-        <a href="#photos">photos</a>
-      </nav>
-    </header>
-    <div class="landing__bottom">
-      <div class="landing__scenes">
-        <div class="hero__tabs" data-ascii-tabs role="tablist" aria-label="Scene"></div>
-        <p class="hero__caption" data-ascii-caption></p>
-      </div>
-      <a class="landing__scroll" href="#about" aria-label="Scroll to the rest of the site"><span>scroll</span><i aria-hidden="true">↓</i></a>
-    </div>
-  </section>
+  <!-- Intro: One Across plays full-screen, with sound, then lifts to show the site (assets/js/intro.js).
+       Once per visit; skipped for #links and reduced motion. To turn it off, delete the script in <head>. -->
+  <div class="intro-screen" id="intro" hidden></div>
 
   <header class="mobile-header">
     <a href="#" class="sidebar__brand sidebar__brand--stacked">
@@ -56,15 +41,16 @@
         <div class="sidebar__tag">Stanford · CS + Math</div>
       </div>
     </a>
-    <a href="mailto:asreddy@stanford.edu" class="btn" data-cuelume-press data-cuelume-release>email</a>
+    <div class="mobile-header__actions">
+      <a href="#intro" class="btn btn--icon" aria-label="Replay the crossword intro" data-intro-play data-cuelume-press><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h5.4v5.4H3zM9.3 3h5.4v5.4H9.3zM15.6 3H21v5.4h-5.4zM9.3 9.3h5.4v5.4H9.3zM3 15.6h5.4V21H3zM9.3 15.6h5.4V21H9.3zM15.6 15.6H21V21h-5.4z"/></svg></a>
+      <a href="mailto:asreddy@stanford.edu" class="btn" data-cuelume-press data-cuelume-release>email</a>
+    </div>
   </header>
 
   <nav class="mobile-nav" aria-label="Mobile navigation">
     <div class="mobile-nav__inner">
       <a href="#home" class="mobile-nav__link active" data-nav data-cuelume-toggle>Home</a>
-      <a href="#experience" class="mobile-nav__link" data-nav data-cuelume-toggle>Work</a>
       <a href="#projects" class="mobile-nav__link" data-nav data-cuelume-toggle>Projects</a>
-      <a href="#writing" class="mobile-nav__link" data-nav data-cuelume-toggle>Writing</a>
       <a href="#photos" class="mobile-nav__link" data-nav data-cuelume-toggle>Photos</a>
     </div>
   </nav>
@@ -88,17 +74,9 @@
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8v10h-6v-6H9v6H3V11l9-8z"/></svg>
           Home
         </a>
-        <a href="#experience" class="nav__link" data-nav data-cuelume-hover="tick" data-cuelume-toggle>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6 0h-4V4h4v2z"/></svg>
-          Experience
-        </a>
         <a href="#projects" class="nav__link" data-nav data-cuelume-hover="tick" data-cuelume-toggle>
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4zm0 5h10v2H4zm0 5h16v2H4z"/></svg>
           Projects
-        </a>
-        <a href="#writing" class="nav__link" data-nav data-cuelume-hover="tick" data-cuelume-toggle>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
-          Writing
         </a>
         <a href="#photos" class="nav__link" data-nav data-cuelume-hover="tick" data-cuelume-toggle>
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 5h-3.2l-1.2-1.6c-.3-.4-.8-.4-1.2-.4H9.6c-.4 0-.9 0-1.2.4L7.2 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-8 12c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5zm0-8c-1.7 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3-1.3-3-3-3z"/></svg>
@@ -130,25 +108,25 @@
       <div class="main__inner main__inner--split">
 
       <!-- About -->
+      <span id="home"></span>
       <section class="intro" id="about">
+        <a href="#intro" class="intro-tab" data-intro-play data-cuelume-hover="tick" data-cuelume-press>↑ Crossword</a>
         <figure class="intro__moment">
           <img src="images/lake-lag-sunset.jpg" alt="Sunset over Lake Lagunita at Stanford" width="960" height="540" loading="eager" />
           <figcaption>Lake Lagunita sunset · Apr 17, 2026.</figcaption>
         </figure>
         <div class="intro__copy">
-          <p>
-            I'm <strong>Akhil</strong>, a student at Stanford University studying CS + Math.
-          </p>
-          <p>
-            I love building at the intersection of software and product—most recently building the next generation of agentic systems at <strong>Burns &amp; McDonnell</strong>, and working as a software engineering intern at <strong>LVL3.AI</strong>.
-          </p>
-          <p>
-            Beyond tech, I construct and edit cryptic crosswords for <a href="https://www.stanforddaily.com/" target="_blank" rel="noopener" data-cuelume-hover="tick">The Stanford Daily</a>, design high school lessons at the <a href="https://pincs.stanford.edu/interactive-lessons" target="_blank" rel="noopener" data-cuelume-hover="tick">PinCS Lab</a>, and drink far too much coffee.
-          </p>
-          <p class="intro__now">
-            <span>Based in</span> Stanford, CA · From Overland Park, KS
-          </p>
+          <p>Hi, I’m Akhil! I study computer science and math at Stanford University.</p>
+          <p>I love building at the intersection of software and product—most recently developing next-generation agentic systems at <a href="https://www.burnsmcd.com" target="_blank" rel="noopener" data-cuelume-hover="tick">Burns &amp; McDonnell</a> and engineering an end-to-end coding agent at <a href="https://www.lvl3.ai" target="_blank" rel="noopener" data-cuelume-hover="tick">LVL3.AI</a>. Before that, I consulted for <a href="https://gemini.google.com" target="_blank" rel="noopener" data-cuelume-hover="tick">Google Gemini</a> and <a href="https://www.linkedin.com" target="_blank" rel="noopener" data-cuelume-hover="tick">LinkedIn</a>.</p>
+          <p>Beyond tech, I construct and edit cryptic crosswords for <a href="https://stanforddaily.com/2026/04/23/daily-crossword-022/" target="_blank" rel="noopener" data-cuelume-hover="tick">The Stanford Daily</a> and design high school lessons at the <a href="https://pincs.stanford.edu/interactive-lessons" target="_blank" rel="noopener" data-cuelume-hover="tick">PinCS Lab</a>. In my free time, I love playing pickleball, exploring new cafes, and tinkering with new coffee recipes at home.</p>
           <div class="intro__socials" aria-label="Elsewhere"></div>
+        </div>
+        <!-- Interactive ASCII scenes (assets/js/ascii-*.js) -->
+        <div class="scene" data-ascii-hero data-scene="golden-gate" data-zoom="1.12" data-portrait-zoom="1.35">
+          <div class="scene__stage ascii3d" data-ascii-stage tabindex="0" role="img" aria-label="ASCII-art 3D scene. Drag or use arrow keys to rotate."></div>
+          <div class="scene__bar">
+            <div class="hero__tabs" data-ascii-tabs role="tablist" aria-label="Scene"></div>
+          </div>
         </div>
       </section>
 
@@ -159,189 +137,36 @@
 
       <div class="main__body">
 
-      <!-- Experience -->
-      <section class="section" id="experience">
-        <h2 class="section__title">Experience</h2>
-        <div class="exp-list">
-
-          <article class="exp-item entry-row">
-            <img class="entry-row__logo entry-row__logo--light" src="images/burns-mcdonnell.png" alt="" width="40" height="40" />
-            <div class="entry-row__body">
-              <p class="exp-item__headline">
-                <span class="exp-item__role">AI Innovation Intern · Burns &amp; McDonnell</span>
-                <span class="exp-item__when">Jun – Sep 2026</span>
-              </p>
-              <p class="exp-item__desc">Built enterprise agentic systems—talent matching platforms, agentic HR workflows, ranking models, and real-time agent telemetry dashboards.</p>
-            </div>
-          </article>
-
-          <article class="exp-item entry-row">
-            <img class="entry-row__logo entry-row__logo--light" src="images/lvl3.png" alt="" width="40" height="40" />
-            <div class="entry-row__body">
-              <p class="exp-item__headline">
-                <span class="exp-item__role">Software Engineering &amp; AI Intern · LVL3.AI</span>
-                <span class="exp-item__when">May – Sep 2026</span>
-              </p>
-              <p class="exp-item__desc">Built a React/TypeScript natural-language interface to orchestrate VM swarms, with real-time dashboards and multi-user collaboration for agent management.</p>
-            </div>
-          </article>
-
-          <article class="exp-item entry-row">
-            <img class="entry-row__logo entry-row__logo--light" src="images/gemini.png" alt="" width="40" height="40" />
-            <div class="entry-row__body">
-              <p class="exp-item__headline">
-                <span class="exp-item__role">Product &amp; Growth Consultant · Google Gemini</span>
-                <span class="exp-item__when">Apr – Jun 2026</span>
-              </p>
-              <p class="exp-item__desc">Go-to-market strategy for Gemini on 100+ campuses via Stanford Management Group—personas, playbooks, and wireframes.</p>
-            </div>
-          </article>
-
-          <article class="exp-item entry-row">
-            <img class="entry-row__logo entry-row__logo--light" src="images/pincs.png" alt="" width="40" height="40" />
-            <div class="entry-row__body">
-              <p class="exp-item__headline">
-                <span class="exp-item__role">Software &amp; Lesson Developer · PinCS Lab, Stanford</span>
-                <span class="exp-item__when">Oct 2025 – Present</span>
-              </p>
-              <p class="exp-item__desc">Developed 10+ TypeScript interactive lessons for high school CS curricula; leading pilots for 300+ students.</p>
-            </div>
-          </article>
-
-          <article class="exp-item entry-row">
-            <img class="entry-row__logo entry-row__logo--light" src="images/linkedin.png" alt="" width="40" height="40" />
-            <div class="entry-row__body">
-              <p class="exp-item__headline">
-                <span class="exp-item__role">UX Consultant · LinkedIn</span>
-                <span class="exp-item__when">Jan – Mar 2026</span>
-              </p>
-              <p class="exp-item__desc">Architected viral feedback loops and retention hooks for daily games; delivered 50+ product specs from funnel analysis.</p>
-            </div>
-          </article>
-
-          <article class="exp-item entry-row">
-            <img class="entry-row__logo" src="images/pipeline.png" alt="" width="40" height="40" />
-            <div class="entry-row__body">
-              <p class="exp-item__headline">
-                <span class="exp-item__role">Marketing &amp; Project Intern · Pipeline Entrepreneurs</span>
-                <span class="exp-item__when">Jul – Aug 2025</span>
-              </p>
-              <p class="exp-item__desc">Designed 40+ spotlights and graphics; managed outreach to 1.5K+ contacts and converted 20+ fellowship applicants.</p>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
       <!-- Projects -->
       <section class="section" id="projects">
         <h2 class="section__title">Projects</h2>
-        <p class="section__desc">I love building random side projects. Here are some of my recent favorites.</p>
         <div class="project-list">
           <article class="project-entry">
-            <div class="project-entry__title"><a href="https://www.askstanny.com/" target="_blank" rel="noopener" data-cuelume-hover="tick">Ask Stanny</a></div>
-            <div class="project-entry__desc">Stanford’s campus AI assistant—an institutional platform that helps students find courses, resources, and campus info in one place. Co-founded and scaled to thousands of active student users.</div>
-            <div class="project-entry__meta">AI · Product · Stanford</div>
+            <a href="https://heyscout.club/" class="project-entry__shot" target="_blank" rel="noopener" tabindex="-1"><img src="images/projects/scout.webp" alt="Scout, a pixel-art dog, introducing itself in a retro desktop window" width="800" height="500" loading="lazy" /></a>
+            <div class="project-entry__head"><h3 class="project-entry__title"><a href="https://heyscout.club/" target="_blank" rel="noopener" data-cuelume-hover="tick">Scout</a></h3><a class="project-entry__code" href="https://github.com/KTianshi/scout" target="_blank" rel="noopener" data-cuelume-hover="tick">GitHub&nbsp;↗</a></div>
+            <p class="project-entry__desc">A pixel-art dog that lives on your screen, shows older adults where to click, and catches scams as they unfold. It caught 96.7% of simulated scams.</p>
+            <p class="project-entry__meta">Swift · macOS · Claude</p>
           </article>
           <article class="project-entry">
-            <div class="project-entry__title"><a href="https://heyscout.club/" target="_blank" rel="noopener" data-cuelume-hover="tick">Scout</a></div>
-            <div class="project-entry__desc">A pixel-art dog that lives on your screen, shows older adults where to click, and catches scams as they unfold. It caught 96.7% of simulated scams.</div>
-            <div class="project-entry__meta">Swift · macOS · Claude · <a href="https://github.com/KTianshi/scout" target="_blank" rel="noopener" data-cuelume-hover="tick">GitHub ↗</a></div>
+            <a href="https://github.com/akhil-reddy-13/mutuals" class="project-entry__shot" target="_blank" rel="noopener" tabindex="-1"><img src="images/projects/mutuals.webp" alt="Mutuals showing three people who fit a roommate search" width="800" height="500" loading="lazy" /></a>
+            <div class="project-entry__head"><h3 class="project-entry__title"><a href="https://github.com/akhil-reddy-13/mutuals" target="_blank" rel="noopener" data-cuelume-hover="tick">Mutuals</a></h3><a class="project-entry__code" href="https://github.com/akhil-reddy-13/mutuals" target="_blank" rel="noopener" data-cuelume-hover="tick">GitHub&nbsp;↗</a></div>
+            <p class="project-entry__desc">Your Muse talks to their Muse, so you only talk to the people who fit. A layer for Facebook Groups where each person’s agent checks with the others’ and comes back with people, not listings. Made at Meta’s Closer Together AI Hackathon.</p>
+            <p class="project-entry__meta">Next.js · Multi-agent · Meta Muse</p>
           </article>
           <article class="project-entry">
-            <div class="project-entry__title">Mutuals</div>
-            <div class="project-entry__desc">Your Muse talks to their Muse, so you only talk to the people who fit. A layer for Facebook Groups where each person’s agent checks with the others’ and comes back with people, not listings. Made at Meta’s Closer Together AI Hackathon.</div>
-            <div class="project-entry__meta">Next.js · Multi-agent · Meta Muse · <a href="https://github.com/akhil-reddy-13/mutuals" target="_blank" rel="noopener" data-cuelume-hover="tick">GitHub ↗</a></div>
+            <a href="https://www.askstanny.com/" class="project-entry__shot" target="_blank" rel="noopener" tabindex="-1"><img src="images/projects/ask-stanny.webp" alt="Ask Stanny’s home page: Your one-stop Stanford guide" width="800" height="500" loading="lazy" /></a>
+            <div class="project-entry__head"><h3 class="project-entry__title"><a href="https://www.askstanny.com/" target="_blank" rel="noopener" data-cuelume-hover="tick">Ask Stanny</a></h3></div>
+            <p class="project-entry__desc">Stanford’s campus AI assistant—an institutional platform that helps students find courses, resources, and campus info in one place. Co-founded and scaled to thousands of active student users.</p>
+            <p class="project-entry__meta">AI · Product · Stanford</p>
           </article>
           <article class="project-entry">
-            <div class="project-entry__title"><a href="https://paceprompter.vercel.app/" target="_blank" rel="noopener" data-cuelume-hover="tick">Pace</a></div>
-            <div class="project-entry__desc">A free teleprompter and video recorder that runs entirely in the browser. The script scrolls just under the lens so you look straight at the camera. No account, no watermark, no upload.</div>
-            <div class="project-entry__meta">Next.js · TypeScript · Web Speech · <a href="https://github.com/akhil-reddy-13/cue-teleprompter" target="_blank" rel="noopener" data-cuelume-hover="tick">GitHub ↗</a></div>
-          </article>
-          <article class="project-entry">
-            <div class="project-entry__title"><a href="https://stanford-crossword-desk.vercel.app/" target="_blank" rel="noopener" data-cuelume-hover="tick">Crossword Desk</a></div>
-            <div class="project-entry__desc">The Stanford Daily’s puzzle desk. Constructors drop in a .puz, and editors mark it up live in the browser, together.</div>
-            <div class="project-entry__meta">Next.js · Supabase · Realtime</div>
-          </article>
-          <article class="project-entry">
-            <div class="project-entry__title"><a href="https://sing-it-back-stanford.vercel.app/" target="_blank" rel="noopener" data-cuelume-hover="tick">Sing It Back</a></div>
-            <div class="project-entry__desc">A web experiment on long-term memory for musical pitch: people sing a song from memory and it measures how close they land to the original key.</div>
-            <div class="project-entry__meta">Web Audio · Pitch tracking · Research · <a href="https://github.com/akhil-reddy-13/sing-it-back" target="_blank" rel="noopener" data-cuelume-hover="tick">GitHub ↗</a></div>
+            <a href="https://stanford-crossword-desk.vercel.app/" class="project-entry__shot" target="_blank" rel="noopener" tabindex="-1"><img src="images/projects/crossword-desk.webp" alt="Illustration of a crossword grid being edited, with a clue and an editor’s comment" width="800" height="500" loading="lazy" /></a>
+            <div class="project-entry__head"><h3 class="project-entry__title"><a href="https://stanford-crossword-desk.vercel.app/" target="_blank" rel="noopener" data-cuelume-hover="tick">Crossword Desk</a></h3></div>
+            <p class="project-entry__desc">The Stanford Daily’s puzzle desk. Constructors drop in a .puz, and editors mark it up live in the browser, together.</p>
+            <p class="project-entry__meta">Next.js · Supabase · Realtime</p>
           </article>
         </div>
-        <details class="project-more">
-          <summary data-cuelume-press>More projects</summary>
-          <div class="project-list">
-          <article class="project-entry">
-            <div class="project-entry__title"><a href="https://glyphwave-seven.vercel.app" target="_blank" rel="noopener" data-cuelume-hover="tick">glyphwave</a></div>
-            <div class="project-entry__desc">Turns any song into live ASCII art that hits on every kick: six scenes, kick + BPM detection, a built-in synthesized house track, tab/mic/file input, and clip recording.</div>
-            <div class="project-entry__meta">Web Audio · Canvas · Beat detection · <a href="https://github.com/akhil-reddy-13/glyphwave" target="_blank" rel="noopener" data-cuelume-hover="tick">GitHub ↗</a></div>
-          </article>
-          <article class="project-entry">
-            <div class="project-entry__title"><a href="https://sf-underwater.vercel.app" target="_blank" rel="noopener" data-cuelume-hover="tick">SF Underwater</a></div>
-            <div class="project-entry__desc">A real-physics flood simulator for San Francisco that runs on your GPU. Raise the sea, send a tsunami, or build seawalls and see what year the city falls.</div>
-            <div class="project-entry__meta">WebGL2 · three.js · Physics · <a href="https://github.com/akhil-reddy-13/sf-underwater" target="_blank" rel="noopener" data-cuelume-hover="tick">GitHub ↗</a></div>
-          </article>
-          <article class="project-entry">
-            <div class="project-entry__title">Trackpurr</div>
-            <div class="project-entry__desc">A cat that lives on your Mac. Pet the trackpad and you feel it purr through the haptic motor, in sync with the sound. Pet too long and it swats you. Reads raw touches from the private multitouch framework.</div>
-            <div class="project-entry__meta">Swift · macOS · Haptics</div>
-          </article>
-          <article class="project-entry">
-            <div class="project-entry__title">The Quad</div>
-            <div class="project-entry__desc">The Daily’s Connections-style game: find four groups of four. Built the game and the generator editors publish with.</div>
-            <div class="project-entry__meta">JavaScript · The Stanford Daily</div>
-          </article>
-          <article class="project-entry">
-            <div class="project-entry__title">JobFill</div>
-            <div class="project-entry__desc">A Chrome extension that fills an entire job application in one keystroke, across Workday, Greenhouse, Lever, Ashby and 20+ other systems. No account, no servers; your profile stays in your browser.</div>
-            <div class="project-entry__meta">Chrome Extension · JavaScript</div>
-          </article>
-          <article class="project-entry">
-            <div class="project-entry__title"><a href="https://double-flash-illusion.vercel.app/" target="_blank" rel="noopener" data-cuelume-hover="tick">Double Flash</a></div>
-            <div class="project-entry__desc">An interactive demo of the sound-induced flash illusion: one flash with two beeps looks like two flashes. Sample-accurate audio lined up to display frames, plus a self-test and presenter mode.</div>
-            <div class="project-entry__meta">Web Audio · Perception · PSYCH 30</div>
-          </article>
-          <article class="project-entry">
-            <div class="project-entry__title">MouthBook</div>
-            <div class="project-entry__desc">Your MacBook’s hinge is a jaw. Open and close the lid and it sings, with a from-scratch formant voice synth driven by the lid-angle sensor. Tilt for vowels, shake for vibrato.</div>
-            <div class="project-entry__meta">Swift · macOS · Audio synthesis</div>
-          </article>
-          <article class="project-entry">
-            <div class="project-entry__title"><a href="https://pattern-or-noise.vercel.app/" target="_blank" rel="noopener" data-cuelume-hover="tick">Pattern or Noise?</a></div>
-            <div class="project-entry__desc">Is that a real correlation or random noise? Judge scatterplots one at a time, then see your false-positive rate against a null sampling distribution.</div>
-            <div class="project-entry__meta">React · TypeScript · Statistics · <a href="https://github.com/akhil-reddy-13/PredictMe" target="_blank" rel="noopener" data-cuelume-hover="tick">GitHub ↗</a></div>
-          </article>
-          <article class="project-entry">
-            <div class="project-entry__title">Handify</div>
-            <div class="project-entry__desc">A hand-controlled music synth. Your right index finger picks notes, your left hand sets the volume, and gestures trigger drums.</div>
-            <div class="project-entry__meta">Python · MediaPipe · OpenCV · <a href="https://github.com/akhil-reddy-13/Handify" target="_blank" rel="noopener" data-cuelume-hover="tick">GitHub ↗</a></div>
-          </article>
-          <article class="project-entry">
-            <div class="project-entry__title">Aurad</div>
-            <div class="project-entry__desc">Live desktop ambiance for music—while you listen on Spotify (or YouTube), Aurad shifts your Mac wallpaper into colors pulled from the track, artist, and album art, with LED-style light accents that move across the screen. Updates within two seconds of each new song.</div>
-            <div class="project-entry__meta">macOS · Python · Spotify &amp; YouTube</div>
-          </article>
-          <article class="project-entry">
-            <div class="project-entry__title">Custom Crossclimb</div>
-            <div class="project-entry__desc">A custom LinkedIn Crossclimb–style word ladder game: auto-generate puzzles from start/end words via BFS over a 100K+ dictionary, or build clues manually. Drag-and-drop reordering, live validation, timers, and shareable results.</div>
-            <div class="project-entry__meta">React · TypeScript · Next.js · <a href="https://github.com/akhil-reddy-13/Crossclimb" target="_blank" rel="noopener" data-cuelume-hover="tick">GitHub ↗</a></div>
-          </article>
-          </div>
-        </details>
-      </section>
-
-      <!-- Writing -->
-      <section class="section" id="writing">
-        <h2 class="section__title">Writing</h2>
-        <div class="writing-list">
-          <article class="writing-entry">
-            <a class="writing-entry__title" href="https://stanforddaily.com/2026/04/23/daily-crossword-022/" target="_blank" rel="noopener" data-cuelume-hover="tick">Daily Crossword #022</a>
-            <p class="writing-entry__meta">The Stanford Daily · Full-sized crossword · Apr 2026</p>
-            <p class="writing-entry__desc">Latest biweekly puzzle for The Daily’s games section—constructor for their NYT-style full grid.</p>
-          </article>
-          <p class="writing-entry__soon">Journal entries and poetry—coming soon.</p>
-        </div>
+        <p class="project-also"><a href="https://github.com/akhil-reddy-13" target="_blank" rel="noopener" data-cuelume-hover="tick">More on my GitHub ↗</a></p>
       </section>
 
       <!-- Photos -->
@@ -351,7 +176,6 @@
         <div id="photo-gallery" class="photo-gallery" aria-label="Photo gallery"></div>
         <footer class="footer">
           <span>© <span id="year">2026</span> Akhil Reddy</span>
-          <span>akhil-reddy-13.github.io</span>
         </footer>
       </section>
 
@@ -366,6 +190,7 @@
     crossorigin=""
   ></script>
   <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/intro.js"></script>
   <script type="module" src="assets/js/ascii-hero.js"></script>
   <script type="module">
     import { bind, setEnabled } from './assets/vendor/cuelume/index.js';

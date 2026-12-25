@@ -13,7 +13,7 @@ document.querySelectorAll('a[href="#home"], .mobile-header .sidebar__brand, .lan
   });
 });
 
-const NAV_SECTION_IDS = ['home', 'experience', 'projects', 'writing', 'photos'];
+const NAV_SECTION_IDS = ['home', 'projects', 'photos'];
 const navLinks = document.querySelectorAll('[data-nav]');
 
 function getNavSections() {
@@ -44,21 +44,12 @@ function pickActiveSection() {
     return;
   }
 
-  const probeY = isMobile ? 112 : Math.min(window.innerHeight * 0.3, 220);
-  const bottomEdge = isMobile ? window.innerHeight - 68 : window.innerHeight;
-
+  // The current section is the last one whose top has scrolled past this line, so
+  // everything before Projects (photo, bio, ASCII art) counts as Home.
+  const line = Math.min(window.innerHeight * 0.35, 260);
   let bestId = sections[0].id;
-  let bestDist = Infinity;
-
   for (const el of sections) {
-    const rect = el.getBoundingClientRect();
-    if (rect.bottom < probeY || rect.top > bottomEdge) continue;
-
-    const dist = Math.abs(rect.top - probeY);
-    if (dist < bestDist) {
-      bestDist = dist;
-      bestId = el.id;
-    }
+    if (el.getBoundingClientRect().top <= line) bestId = el.id;
   }
 
   setActiveNav(bestId);
@@ -277,7 +268,7 @@ function initCafeMap(cafes, onSelect) {
   });
   mapEl._leafletMap = map;
 
-  const zoomCtl = L.control.zoom({ position: 'topright' }).addTo(map);
+  const zoomCtl = L.control.zoom({ position: 'bottomleft' }).addTo(map);
 
   map.scrollWheelZoom.disable();
   mapEl.addEventListener('mouseenter', () => map.scrollWheelZoom.enable());
@@ -285,13 +276,19 @@ function initCafeMap(cafes, onSelect) {
 
   // Esri dark gray canvas: keyless (CARTO's dark_all now requires an API key).
   const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas';
+  // Sharp on retina screens: one zoom level deeper, drawn at half size.
   L.tileLayer(`${esri}/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}`, {
     attribution: '&copy; Esri',
-    maxZoom: 16,
+    maxZoom: L.Browser.retina ? 18 : 17,
+    maxNativeZoom: L.Browser.retina ? 15 : 16,
+    detectRetina: true,
   }).addTo(map);
+  // Place names only when zoomed out; up close they just run under the pins.
   L.tileLayer(`${esri}/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, {
-    maxZoom: 16,
+    maxZoom: 13,
+    className: 'cafe-labels',
   }).addTo(map);
+  map.setMaxZoom(17);
 
   // One marker per cafe; the number is its rank within its own region.
   const markers = {};
@@ -322,6 +319,35 @@ function initCafeMap(cafes, onSelect) {
     markers[cafe.id] = marker;
   });
 
+  // Neighboring cafes would cover each other, so nudge pins apart (screen pixels, per zoom).
+  function spreadPins() {
+    const pins = Object.values(markers).map((m) => {
+      const p = map.latLngToLayerPoint(m.getLatLng());
+      return { m, x: p.x, y: p.y, x0: p.x, y0: p.y };
+    });
+    const gap = 27;
+    for (let pass = 0; pass < 40; pass++) {
+      for (let i = 0; i < pins.length; i++) {
+        for (let j = i + 1; j < pins.length; j++) {
+          const a = pins[i], b = pins[j];
+          let dx = b.x - a.x, dy = b.y - a.y;
+          const d = Math.hypot(dx, dy);
+          if (d >= gap) continue;
+          if (d < 0.01) { dx = 1; dy = 0; } else { dx /= d; dy /= d; }
+          const push = (gap - d) / 2;
+          a.x -= dx * push; a.y -= dy * push;
+          b.x += dx * push; b.y += dy * push;
+        }
+      }
+    }
+    pins.forEach(({ m, x, y, x0, y0 }) => {
+      const el = m.getElement();
+      el?.style.setProperty('--dx', `${Math.round(x - x0)}px`);
+      el?.style.setProperty('--dy', `${Math.round(y - y0)}px`);
+    });
+  }
+  map.on('zoomend', spreadPins);
+
   // Frame the cluster around a region's top cafe; far-flung ones fly in on select.
   let bounds = null;
   function frame(list) {
@@ -343,7 +369,8 @@ function initCafeMap(cafes, onSelect) {
 
   function refreshMap() {
     map.invalidateSize(true);
-    if (bounds && !map._userPanned) map.fitBounds(bounds.pad(0.2), { maxZoom: 16 });
+    if (bounds && !map._userPanned) map.fitBounds(bounds, { maxZoom: 16, padding: [26, 26] });
+    if (map._loaded) spreadPins();
   }
 
   if (typeof ResizeObserver !== 'undefined') {
@@ -372,8 +399,7 @@ function setActiveCafe(id, markers) {
       const on = mid === id;
       marker.getElement()?.classList.toggle('cafe-pin--active', on);
       marker.setZIndexOffset(on ? 1000 : 0);
-      if (on) marker.openTooltip();
-      else marker.closeTooltip();
+      marker.closeTooltip(); // the list already names it; tooltips are for hovering
     });
   }
 }
@@ -457,6 +483,10 @@ async function loadCafes() {
         dir.setAttribute('aria-label', `Open ${cafe.name} in Google Maps`);
       }
       setActiveCafe(id, mapState?.markers);
+      if (opts.pan) { // picked on the map: bring it into view in the list
+        const item = listEl.querySelector('.cafe-item--active');
+        if (item) listEl.scrollTo({ top: item.offsetTop - listEl.offsetTop, behavior: 'smooth' });
+      }
       if (!mapState?.map || opts.quiet || !hasCoords(cafe)) return;
       mapState.map._userPanned = true;
 
@@ -517,6 +547,48 @@ loadMusic();
 loadCafes();
 loadPhotos();
 
+/* Photo columns that all end on the same line: deal photos to the shortest column, trade a few
+   to even things out, then let each photo stretch or crop slightly to absorb what is left. */
+function layoutPhotos(root, photos) {
+  const cards = [...root.querySelectorAll('.photo-card')];
+  const tall = photos.map((p) => (Number(p.w) > 0 && Number(p.h) > 0 ? p.h / p.w : 0.75));
+  const two = window.matchMedia('(max-width: 900px)');
+  const one = window.matchMedia('(max-width: 380px)');
+
+  const build = () => {
+    const n = one.matches ? 1 : two.matches ? 2 : 3;
+    const cols = Array.from({ length: n }, () => []);
+    const height = (c) => c.reduce((sum, i) => sum + tall[i] + 0.02, 0);
+    const spread = () => { const h = cols.map(height); return Math.max(...h) - Math.min(...h); };
+    photos.forEach((_, i) => cols.reduce((a, b) => (height(b) < height(a) - 0.001 ? b : a)).push(i));
+
+    for (let better = true; better; ) {
+      better = false;
+      for (const a of cols) for (const b of cols) {
+        if (a === b) continue;
+        for (let i = 0; i < a.length; i++) for (let j = 0; j < b.length; j++) {
+          const before = spread();
+          [a[i], b[j]] = [b[j], a[i]];
+          if (spread() < before - 0.001) better = true;
+          else [a[i], b[j]] = [b[j], a[i]];
+        }
+      }
+    }
+
+    root.replaceChildren(...cols.map((c) => {
+      const col = document.createElement('div');
+      col.className = 'photo-col';
+      c.forEach((i) => {
+        cards[i].style.flex = `${tall[i]} 1 auto`;
+        col.append(cards[i]);
+      });
+      return col;
+    }));
+  };
+  build();
+  [two, one].forEach((q) => q.addEventListener('change', build));
+}
+
 async function loadPhotos() {
   const root = document.getElementById('photo-gallery');
   if (!root) return;
@@ -545,6 +617,8 @@ async function loadPhotos() {
         </button>`;
       })
       .join('');
+
+    layoutPhotos(root, photos);
 
     let lightbox = document.getElementById('photo-lightbox');
     if (!lightbox) {

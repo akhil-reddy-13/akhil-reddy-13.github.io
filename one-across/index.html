@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Across</title><meta name="description" content="Akhil Reddy's life so far, as a crossword that builds itself into a city.">
+<meta property="og:title" content="One Across"><meta property="og:type" content="website"><meta property="og:description" content="Akhil Reddy's life so far, as a crossword that builds itself into a city.">
+<meta property="og:url" content="https://one-across.vercel.app/"><meta property="og:image" content="https://one-across.vercel.app/card.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap"><link rel="stylesheet" href="style.css"></head>
+<body data-mode="start" class="titled"><canvas id="c" aria-label="Animated crossword city"></canvas>
+<a id="home" href="../">← Akhil Reddy</a>
+<section id="panel"><h1>One Across</h1>
+<p class="lede">Akhil Reddy’s life so far, as a crossword that builds itself into a city.</p>
+<div class="only-start"><div class="row"><button id="play" class="big">Start the clock</button><button id="enter" class="big alt">Skip to the site</button></div></div>
+<div class="only-end"><p id="solved"></p><div class="row"><button class="big replay">Replay</button><button id="walk" class="big alt">Walk around</button></div>
+<div class="clues"><div><h2>Across</h2><ol id="across"></ol></div><div><h2>Down</h2><ol id="down"></ol></div></div>
+<p class="note">Inspired by the <i>Silicon Valley</i> opening titles.</p></div></section>
+<div id="hud"><span id="timer">0:00</span><button id="pause">Pause</button><button id="mute">Mute</button><button id="skip">Skip</button></div>
+<button id="back">Back to the puzzle</button><button id="again">Play it again</button>
+<p id="hint" hidden>Drag to look around. Tap a word to see its clue.</p>
+<div id="clue" hidden><p><b id="num"></b> <span id="text"></span></p><div id="boxes"></div></div><div id="track"><div id="prog"></div></div>
+<noscript>This page needs JavaScript and WebGL.</noscript><script type="module" src="src/main.js"></script></body></html>

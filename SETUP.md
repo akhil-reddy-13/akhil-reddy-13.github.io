@@ -22,7 +22,11 @@ Then `npm run cafes:geocode` fills in `id`, `lat` and `lng` from the address. Ca
 
 Put a Spotify playlist, album or track link in **`data/music.config.json`** (`spotify_url`). No API key needed.
 
-## ASCII landing (full-screen top of the home page)
+## One Across intro
+
+First-time visitors (once per session) see One Across full-screen, with sound; when it is solved or skipped it lifts to show the site. `assets/js/intro.js` runs it from `one-across/?intro`. To turn it off, delete the small script in `<head>`. Its source lives in `~/one-across`; edit there, then run `tools/to-site.sh`.
+
+## ASCII scenes (top of the page)
 
 Interactive 3D ASCII scenes, rendered by a tiny dependency-free engine:
 
@@ -30,6 +34,6 @@ Interactive 3D ASCII scenes, rendered by a tiny dependency-free engine:
 - `assets/js/ascii-scenes.js` — the scenes, themed by place: `golden-gate` (SF), `hoover-tower`, `the-dish` (Stanford), `shuttlecocks` (Kansas City). Reorder/remove via the `SCENES` array at the bottom.
 - `assets/js/ascii-hero.js` — wires the stage + tabs in `index.html`.
 
-Default scene = `data-scene` on the `.landing` section (`data-zoom` scales the scene). Preview any scene with `?scene=<id>` (e.g. `index.html?scene=the-dish`).
+Default scene = `data-scene` on the `.scene` element (`data-zoom` scales the scene). Preview any scene with `?scene=<id>` (e.g. `index.html?scene=the-dish`).
 
 A new scene is an object with `materials` (char ramp + colour, optional `lit`, `glow`, `wave`, `dir`), a `camera`, `build(b)` for static geometry (`b.box`, `b.line`, `b.curve`, `b.sphere`, `b.cylinder`, `b.add`) and optional `update(t, dt, state, stage)` for animation (`stage.emit(...)` per-frame points, `stage.groupGain[g]` to brighten groups).

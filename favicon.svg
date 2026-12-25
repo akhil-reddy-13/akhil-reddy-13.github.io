@@ -8,5 +8,5 @@
     </linearGradient>
   </defs>
   <path d="M3 21.5C10 15 22 15 29 21.5V27H3V21.5Z" fill="url(#sunset)"/>
-  <circle cx="23.5" cy="9.5" r="2.75" fill="#1ed760"/>
+  <circle cx="23.5" cy="9.5" r="2.75" fill="#e8b47c"/>
 </svg>
